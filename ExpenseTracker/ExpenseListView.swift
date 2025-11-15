@@ -1,0 +1,136 @@
+import SwiftUI
+import CoreData
+
+struct ExpenseListView: View {
+    @Environment(\.managedObjectContext) private var viewContext
+
+    @FetchRequest(
+        sortDescriptors: [NSSortDescriptor(keyPath: \Expense.date, ascending: false)],
+        animation: .default
+    )
+    private var expenses: FetchedResults<Expense>
+
+    @State private var selectedFilter: String = "All"
+    @State private var isShowingAddSheet: Bool = false
+
+    private let filters = ["All", "This Month", "Last Month", "This Year"]
+
+    private var filteredExpenses: [Expense] {
+        let calendar = Calendar.current
+        let now = Date()
+
+        return expenses.filter { expense in
+            guard let date = expense.date else { return false }
+
+            switch selectedFilter {
+            case "This Month":
+                return calendar.isDate(date, equalTo: now, toGranularity: .month) &&
+                       calendar.isDate(date, equalTo: now, toGranularity: .year)
+            case "Last Month":
+                guard let lastMonth = calendar.date(byAdding: .month, value: -1, to: now) else {
+                    return false
+                }
+                return calendar.isDate(date, equalTo: lastMonth, toGranularity: .month) &&
+                       calendar.isDate(date, equalTo: lastMonth, toGranularity: .year)
+            case "This Year":
+                return calendar.isDate(date, equalTo: now, toGranularity: .year)
+            default: // "All"
+                return true
+            }
+        }
+    }
+
+    private var totalAmountText: String {
+        let total = filteredExpenses.reduce(0.0) { partial, expense in
+            if let value = expense.amount as? Double {
+                return partial + value
+            }
+            if let num = expense.amount as? NSNumber {
+                return partial + num.doubleValue
+            }
+            return partial
+        }
+
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        return formatter.string(from: NSNumber(value: total)) ?? ""
+    }
+
+    var body: some View {
+        NavigationView {
+            VStack {
+                // Filter Picker
+                Picker("Filter", selection: $selectedFilter) {
+                    ForEach(filters, id: \.self) { filter in
+                        Text(filter).tag(filter)
+                    }
+                }
+                .pickerStyle(SegmentedPickerStyle())
+                .padding([.horizontal, .top])
+                .accessibilityIdentifier("filterSegment")
+
+                // Total amount
+                HStack {
+                    Text("Total:")
+                        .font(.headline)
+                    Spacer()
+                    Text(totalAmountText)
+                        .font(.headline)
+                }
+                .padding(.horizontal)
+
+                // Expense list
+                List {
+                    ForEach(filteredExpenses) { expense in
+                        NavigationLink(
+                            destination: EditExpenseView(expense: expense)
+                                .environment(\.managedObjectContext, viewContext)
+                        ) {
+                            ExpenseRow(expense: expense)
+                        }
+                    }
+                    .onDelete(perform: deleteExpenses)
+                }
+                .listStyle(PlainListStyle())
+            }
+            .navigationTitle("Expenses")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    NavigationLink(
+                        destination: MapViewScreen() // To be implemented later
+                    ) {
+                        Image(systemName: "map.circle")
+                    }
+                    .accessibilityIdentifier("mapButton")
+                }
+
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        isShowingAddSheet = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $isShowingAddSheet) {
+                AddExpenseView()
+                    .environment(\.managedObjectContext, viewContext)
+            }
+            .animation(.default, value: selectedFilter)
+            .animation(.default, value: filteredExpenses.count)
+        }
+    }
+
+    private func deleteExpenses(at offsets: IndexSet) {
+        let itemsToDelete = offsets.map { filteredExpenses[$0] }
+        for expense in itemsToDelete {
+            viewContext.delete(expense)
+        }
+
+        do {
+            try viewContext.save()
+        } catch {
+            print("Failed to delete expenses: \(error)")
+        }
+    }
+}
