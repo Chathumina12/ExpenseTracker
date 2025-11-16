@@ -79,6 +79,56 @@ struct EditExpenseView: View {
                     }
                 }
 
+                Section(header: Text("Update Location")) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(locationStatusMessage)
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+
+                        if let latitude = capturedLatitude,
+                           let longitude = capturedLongitude {
+                            Text(String(format: "Lat: %.4f, Lon: %.4f", latitude, longitude))
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                        }
+
+                        Button(action: captureLocation) {
+                            HStack {
+                                if isCapturingLocation {
+                                    ProgressView()
+                                }
+                                Label("Update Location", systemImage: "location.circle")
+                            }
+                        }
+                        .disabled(isCapturingLocation)
+
+                        Text("Tap to refresh the current location for this expense.")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+
+                Section(header: Text("View Location")) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let latitude = capturedLatitude,
+                           let longitude = capturedLongitude {
+                            Text(String(format: "Lat: %.4f, Lon: %.4f", latitude, longitude))
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+
+                            NavigationLink(
+                                destination: ViewLocationView(latitude: latitude, longitude: longitude)
+                            ) {
+                                Label("Open Map", systemImage: "map")
+                            }
+                        } else {
+                            Text("No location has been captured for this expense.")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                }
+
                 Section(header: Text("Receipt")) {
                     HStack {
                         if let data = receiptData,
@@ -110,44 +160,6 @@ struct EditExpenseView: View {
                                 receiptData = nil
                             }
                             .foregroundColor(.red)
-                        }
-                    }
-                }
-
-                Section(header: Text("Location")) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        if let latitude = capturedLatitude,
-                           let longitude = capturedLongitude {
-                            Text("Lat: \(latitude, specifier: "%.4f"), Lon: \(longitude, specifier: "%.4f")")
-                                .font(.footnote)
-                                .foregroundColor(.secondary)
-                        } else {
-                            Text(locationStatusMessage)
-                                .font(.footnote)
-                                .foregroundColor(.secondary)
-                        }
-
-                        Button(action: captureLocation) {
-                            HStack {
-                                if isCapturingLocation {
-                                    ProgressView()
-                                }
-                                Label("Capture Location", systemImage: "location.circle")
-                            }
-                        }
-                        .disabled(isCapturingLocation)
-
-                        if let latitude = capturedLatitude,
-                           let longitude = capturedLongitude {
-                            NavigationLink(
-                                destination: ViewLocationView(latitude: latitude, longitude: longitude)
-                            ) {
-                                Label("View Location", systemImage: "map")
-                            }
-                        } else {
-                            Label("View Location", systemImage: "map")
-                                .foregroundColor(.secondary)
-                                .opacity(0.6)
                         }
                     }
                 }
