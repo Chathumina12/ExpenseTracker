@@ -16,65 +16,63 @@ struct SettingsView: View {
     }()
 
     var body: some View {
-        NavigationView {
-            Form {
-                Section(header: Text("Budget")) {
-                    HStack {
-                        Text("Monthly Budget")
-                        Spacer()
-                        TextField(
-                            "0.00",
-                            value: $monthlyBudget,
-                            formatter: numberFormatter
-                        )
-                        .keyboardType(.decimalPad)
-                        .multilineTextAlignment(.trailing)
-                        .frame(maxWidth: 120)
-                    }
-
-                    Stepper(
+        Form {
+            Section(header: Text("Budget")) {
+                HStack {
+                    Text("Monthly Budget")
+                    Spacer()
+                    TextField(
+                        "0.00",
                         value: $monthlyBudget,
-                        in: 0...1_000_000,
-                        step: 100
-                    ) {
-                        Text("Adjust Budget: \(formattedBudget)")
-                    }
+                        formatter: numberFormatter
+                    )
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 120)
                 }
 
-                Section(header: Text("Currency")) {
-                    Picker("Currency", selection: $currency) {
-                        ForEach(currencies, id: \.self) { curr in
-                            Text(curr).tag(curr)
-                        }
-                    }
-                }
-
-                Section(header: Text("Notifications")) {
-                    Toggle(isOn: $notificationsEnabled) {
-                        Text("Daily Reminders")
-                    }
-
-                    Picker("Reminder Hour", selection: $reminderHour) {
-                        ForEach(0..<24) { hour in
-                            Text(String(format: "%02d:00", hour)).tag(hour)
-                        }
-                    }
-                    .disabled(!notificationsEnabled)
+                Stepper(
+                    value: $monthlyBudget,
+                    in: 0...1_000_000,
+                    step: 100
+                ) {
+                    Text("Adjust Budget: \(formattedBudget)")
                 }
             }
-            .navigationTitle("Settings")
-            .onChange(of: notificationsEnabled) { enabled in
-                if enabled {
-                    NotificationManager.requestAuthorization()
-                    NotificationManager.scheduleDailyReminder(hour: reminderHour)
-                } else {
-                    NotificationManager.cancelAllReminders()
+
+            Section(header: Text("Currency")) {
+                Picker("Currency", selection: $currency) {
+                    ForEach(currencies, id: \.self) { curr in
+                        Text(curr).tag(curr)
+                    }
                 }
             }
-            .onChange(of: reminderHour) { newHour in
-                if notificationsEnabled {
-                    NotificationManager.scheduleDailyReminder(hour: newHour)
+
+            Section(header: Text("Notifications")) {
+                Toggle(isOn: $notificationsEnabled) {
+                    Text("Daily Reminders")
                 }
+
+                Picker("Reminder Hour", selection: $reminderHour) {
+                    ForEach(0..<24) { hour in
+                        Text(String(format: "%02d:00", hour)).tag(hour)
+                    }
+                }
+                .disabled(!notificationsEnabled)
+            }
+        }
+        .navigationTitle("Settings")
+        .onChange(of: notificationsEnabled) { enabled in
+            if enabled {
+                NotificationManager.requestAuthorization()
+                NotificationManager.scheduleDailyReminder(hour: reminderHour)
+            } else {
+                NotificationManager.cancelAllReminders()
+            }
+        }
+        .onChange(of: reminderHour) { newHour in
+            if notificationsEnabled {
+                NotificationManager.scheduleDailyReminder(hour: newHour)
             }
         }
     }

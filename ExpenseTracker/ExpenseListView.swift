@@ -85,17 +85,25 @@ struct ExpenseListView: View {
                     }
                 }
                 .pickerStyle(SegmentedPickerStyle())
-                .padding([.horizontal, .top])
+                .padding(.horizontal)
                 .accessibilityIdentifier("filterSegment")
 
-                // Total amount
-                HStack {
-                    Text("Total:")
-                        .font(.headline)
-                    Spacer()
+                // Highlighted total summary
+                VStack(spacing: 8) {
                     Text(totalAmountText)
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundColor(.primary)
+                        .frame(maxWidth: .infinity)
+
+                    Text("Total Expenses")
                         .font(.headline)
+                        .foregroundColor(.secondary)
                 }
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(Color(UIColor.secondarySystemBackground))
+                .cornerRadius(16)
+                .shadow(radius: 4)
                 .padding(.horizontal)
 
                 // Expense list
@@ -111,6 +119,7 @@ struct ExpenseListView: View {
                     .onDelete(perform: deleteExpenses)
                 }
                 .listStyle(PlainListStyle())
+                .padding(.top, 12)
             }
             .navigationTitle("Expenses")
             .toolbar {

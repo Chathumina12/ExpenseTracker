@@ -56,7 +56,6 @@ struct MapViewScreen: View {
             coordinateRegion: $region,
             showsUserLocation: true
         )
-        .ignoresSafeArea()
         .onReceive(locationManager.$userCoordinate) { coordinate in
             guard let coordinate = coordinate else { return }
             region = MKCoordinateRegion(

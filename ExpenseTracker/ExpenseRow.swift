@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 struct ExpenseRow: View {
-    let expense: Expense
+    @ObservedObject var expense: Expense
 
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()

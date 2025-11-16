@@ -56,8 +56,7 @@ struct EditExpenseView: View {
     }
 
     var body: some View {
-        NavigationView {
-            Form {
+        Form {
                 Section(header: Text("Details")) {
                     TextField("Title", text: $title)
 
@@ -172,36 +171,35 @@ struct EditExpenseView: View {
                             .foregroundColor(.red)
                     }
                 }
-            }
-            .navigationTitle("Edit Expense")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
-                        presentationMode.wrappedValue.dismiss()
-                    }
+        }
+        .navigationTitle("Edit Expense")
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") {
+                    presentationMode.wrappedValue.dismiss()
                 }
+            }
 
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Update") {
-                        updateExpense()
-                    }
-                    .accessibilityIdentifier("updateButton")
-                    .disabled(!isFormValid)
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Update") {
+                    updateExpense()
                 }
+                .accessibilityIdentifier("updateButton")
+                .disabled(!isFormValid)
             }
-            .sheet(isPresented: $isShowingImagePicker) {
-                ImagePicker(imageData: $receiptData, isPresented: $isShowingImagePicker)
-            }
-            .alert(isPresented: $isShowingDeleteAlert) {
-                Alert(
-                    title: Text("Delete Expense"),
-                    message: Text("Are you sure you want to delete this expense?"),
-                    primaryButton: .destructive(Text("Delete")) {
-                        deleteExpense()
-                    },
-                    secondaryButton: .cancel()
-                )
-            }
+        }
+        .sheet(isPresented: $isShowingImagePicker) {
+            ImagePicker(imageData: $receiptData, isPresented: $isShowingImagePicker)
+        }
+        .alert(isPresented: $isShowingDeleteAlert) {
+            Alert(
+                title: Text("Delete Expense"),
+                message: Text("Are you sure you want to delete this expense?"),
+                primaryButton: .destructive(Text("Delete")) {
+                    deleteExpense()
+                },
+                secondaryButton: .cancel()
+            )
         }
     }
 

@@ -114,7 +114,6 @@ struct AnalyticsView: View {
                     .padding(.horizontal)
                 }
             }
-            .padding(.top)
             .navigationTitle("Analytics")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
