@@ -41,6 +41,10 @@ struct ExpenseRow: View {
         return UIImage(data: data)
     }
 
+    private var hasLocation: Bool {
+        expense.latitude != 0 && expense.longitude != 0
+    }
+
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
             // 48x48 thumbnail (if receiptData exists)
@@ -58,10 +62,19 @@ struct ExpenseRow: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                // Title
-                Text(expense.title ?? "")
-                    .font(.headline)
-                    .lineLimit(1)
+                // Title + location indicator
+                HStack(spacing: 6) {
+                    Text(expense.title ?? "")
+                        .font(.headline)
+                        .lineLimit(1)
+
+                    if hasLocation {
+                        Image(systemName: "mappin.circle.fill")
+                            .foregroundColor(.blue)
+                            .imageScale(.small)
+                            .accessibilityHidden(true)
+                    }
+                }
 
                 // Category badge + formatted date
                 HStack(spacing: 8) {

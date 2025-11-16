@@ -3,49 +3,6 @@ import CoreData
 import CoreLocation
 import UIKit
 
-final class OneShotLocationManager: NSObject, CLLocationManagerDelegate {
-    private let manager = CLLocationManager()
-    private var completion: ((CLLocationCoordinate2D?) -> Void)?
-
-    func requestLocationOnce(_ completion: @escaping (CLLocationCoordinate2D?) -> Void) {
-        self.completion = completion
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-
-        let status = manager.authorizationStatus
-        switch status {
-        case .notDetermined:
-            manager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
-        default:
-            completion(nil)
-        }
-    }
-
-    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-        switch status {
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
-        case .denied, .restricted:
-            completion?(nil)
-            completion = nil
-        default:
-            break
-        }
-    }
-
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        completion?(locations.first?.coordinate)
-        completion = nil
-    }
-
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        completion?(nil)
-        completion = nil
-    }
-}
-
 struct EditExpenseView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.presentationMode) private var presentationMode
@@ -62,10 +19,13 @@ struct EditExpenseView: View {
     @State private var isShowingImagePicker: Bool = false
     @State private var isShowingDeleteAlert: Bool = false
     @State private var isCapturingLocation: Bool = false
+    @State private var capturedLatitude: Double?
+    @State private var capturedLongitude: Double?
+    @State private var locationStatusMessage: String = "Location not captured"
 
     private let categories = ["Food", "Travel", "Bills", "Shopping", "Other", "Other"]
     private let currencies = ["LKR", "USD", "EUR"]
-    private let locationManager = OneShotLocationManager()
+    @StateObject private var locationManager = LocationManager()
 
     private var isFormValid: Bool {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
@@ -88,6 +48,11 @@ struct EditExpenseView: View {
         _date = State(initialValue: expense.date ?? Date())
         _selectedCurrency = State(initialValue: expense.currency ?? "LKR")
         _receiptData = State(initialValue: expense.receiptData)
+        let latitude = expense.latitude
+        let longitude = expense.longitude
+        _capturedLatitude = State(initialValue: (latitude == 0 && longitude == 0) ? nil : latitude)
+        _capturedLongitude = State(initialValue: (latitude == 0 && longitude == 0) ? nil : longitude)
+        _locationStatusMessage = State(initialValue: (latitude == 0 && longitude == 0) ? "Location not captured" : "Location captured")
     }
 
     var body: some View {
@@ -149,16 +114,42 @@ struct EditExpenseView: View {
                     }
                 }
 
-                Section {
-                    Button(action: captureLocation) {
-                        HStack {
-                            if isCapturingLocation {
-                                ProgressView()
+                Section(header: Text("Location")) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let latitude = capturedLatitude,
+                           let longitude = capturedLongitude {
+                            Text("Lat: \(latitude, specifier: "%.4f"), Lon: \(longitude, specifier: "%.4f")")
+                                .font(.footnote)
+                                .foregroundColor(.secondary)
+                        } else {
+                            Text(locationStatusMessage)
+                                .font(.footnote)
+                                .foregroundColor(.secondary)
+                        }
+
+                        Button(action: captureLocation) {
+                            HStack {
+                                if isCapturingLocation {
+                                    ProgressView()
+                                }
+                                Label("Capture Location", systemImage: "location.circle")
                             }
-                            Text("Capture Location")
+                        }
+                        .disabled(isCapturingLocation)
+
+                        if let latitude = capturedLatitude,
+                           let longitude = capturedLongitude {
+                            NavigationLink(
+                                destination: ViewLocationView(latitude: latitude, longitude: longitude)
+                            ) {
+                                Label("View Location", systemImage: "map")
+                            }
+                        } else {
+                            Label("View Location", systemImage: "map")
+                                .foregroundColor(.secondary)
+                                .opacity(0.6)
                         }
                     }
-                    .disabled(isCapturingLocation)
                 }
 
                 Section {
@@ -235,10 +226,14 @@ struct EditExpenseView: View {
 
     private func captureLocation() {
         isCapturingLocation = true
-        locationManager.requestLocationOnce { coordinate in
+        locationStatusMessage = "Capturing current location..."
+
+        locationManager.onLocationFix = { coordinate in
             DispatchQueue.main.async {
                 self.isCapturingLocation = false
-                guard let coordinate = coordinate else { return }
+                self.capturedLatitude = coordinate.latitude
+                self.capturedLongitude = coordinate.longitude
+                self.locationStatusMessage = "Location captured"
                 self.expense.latitude = coordinate.latitude
                 self.expense.longitude = coordinate.longitude
 
@@ -249,5 +244,25 @@ struct EditExpenseView: View {
                 }
             }
         }
+
+        locationManager.onAuthorizationDenied = {
+            DispatchQueue.main.async {
+                self.isCapturingLocation = false
+                self.capturedLatitude = nil
+                self.capturedLongitude = nil
+                self.locationStatusMessage = "Location access denied. Enable it in Settings."
+            }
+        }
+
+        locationManager.onError = { error in
+            DispatchQueue.main.async {
+                self.isCapturingLocation = false
+                self.capturedLatitude = nil
+                self.capturedLongitude = nil
+                self.locationStatusMessage = "Unable to fetch location: \(error.localizedDescription)"
+            }
+        }
+
+        locationManager.requestLocation()
     }
 }

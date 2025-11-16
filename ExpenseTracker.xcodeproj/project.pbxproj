@@ -67,6 +67,12 @@
 		837F35742EC8DD35005C402F /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837F35732EC8DD35005C402F /* ImagePicker.swift */; };
 		837F35752EC8DD35005C402F /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837F35732EC8DD35005C402F /* ImagePicker.swift */; };
 		837F35762EC8DD35005C402F /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837F35732EC8DD35005C402F /* ImagePicker.swift */; };
+		83D2CD872EC9A8A00020EDCF /* ViewLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D2CD862EC9A8A00020EDCF /* ViewLocationView.swift */; };
+		83D2CD882EC9A8A00020EDCF /* ViewLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D2CD862EC9A8A00020EDCF /* ViewLocationView.swift */; };
+		83D2CD892EC9A8A00020EDCF /* ViewLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D2CD862EC9A8A00020EDCF /* ViewLocationView.swift */; };
+		83D2CD8B2EC9A8C70020EDCF /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D2CD8A2EC9A8C70020EDCF /* LocationManager.swift */; };
+		83D2CD8C2EC9A8C70020EDCF /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D2CD8A2EC9A8C70020EDCF /* LocationManager.swift */; };
+		83D2CD8D2EC9A8C70020EDCF /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D2CD8A2EC9A8C70020EDCF /* LocationManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -119,6 +125,8 @@
 		837F35682EC8D9CF005C402F /* Expense+CoreDataClass.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Expense+CoreDataClass.swift"; sourceTree = "<group>"; };
 		837F356F2EC8D9E2005C402F /* Expense+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Expense+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		837F35732EC8DD35005C402F /* ImagePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		83D2CD862EC9A8A00020EDCF /* ViewLocationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewLocationView.swift; sourceTree = "<group>"; };
+		83D2CD8A2EC9A8C70020EDCF /* LocationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -174,6 +182,8 @@
 		837F35362EC8D58C005C402F /* ExpenseTracker */ = {
 			isa = PBXGroup;
 			children = (
+				83D2CD8A2EC9A8C70020EDCF /* LocationManager.swift */,
+				83D2CD862EC9A8A00020EDCF /* ViewLocationView.swift */,
 				836D2C852EC91E1000D50995 /* NotificationManager.swift */,
 				836D2C812EC91D7F00D50995 /* SettingsView.swift */,
 				836D2C7D2EC91C1D00D50995 /* ExportService.swift */,
@@ -376,12 +386,14 @@
 				836D2C722EC919A000D50995 /* ExpenseListView.swift in Sources */,
 				836D2C862EC91E1000D50995 /* NotificationManager.swift in Sources */,
 				837F353A2EC8D58C005C402F /* ContentView.swift in Sources */,
+				83D2CD8B2EC9A8C70020EDCF /* LocationManager.swift in Sources */,
 				837F35382EC8D58C005C402F /* ExpenseTrackerApp.swift in Sources */,
 				836D2C662EC916AE00D50995 /* ExpenseRow.swift in Sources */,
 				837F35742EC8DD35005C402F /* ImagePicker.swift in Sources */,
 				837F35442EC8D58D005C402F /* ExpenseTracker.xcdatamodeld in Sources */,
 				837F356C2EC8D9CF005C402F /* Expense+CoreDataClass.swift in Sources */,
 				837F35702EC8D9E2005C402F /* Expense+CoreDataProperties.swift in Sources */,
+				83D2CD872EC9A8A00020EDCF /* ViewLocationView.swift in Sources */,
 				836D2C7A2EC91B5400D50995 /* AnalyticsView.swift in Sources */,
 				836D2C762EC91A6C00D50995 /* MapViewScreen.swift in Sources */,
 			);
@@ -395,6 +407,7 @@
 				837F35752EC8DD35005C402F /* ImagePicker.swift in Sources */,
 				836D2C672EC916AE00D50995 /* ExpenseRow.swift in Sources */,
 				836D2C7B2EC91B5400D50995 /* AnalyticsView.swift in Sources */,
+				83D2CD8C2EC9A8C70020EDCF /* LocationManager.swift in Sources */,
 				836D2C6B2EC917C200D50995 /* AddExpenseView.swift in Sources */,
 				836D2C6F2EC918AF00D50995 /* EditExpenseView.swift in Sources */,
 				836D2C872EC91E1000D50995 /* NotificationManager.swift in Sources */,
@@ -402,6 +415,7 @@
 				837F354F2EC8D58D005C402F /* ExpenseTrackerTests.swift in Sources */,
 				836D2C7F2EC91C1D00D50995 /* ExportService.swift in Sources */,
 				836D2C832EC91D7F00D50995 /* SettingsView.swift in Sources */,
+				83D2CD882EC9A8A00020EDCF /* ViewLocationView.swift in Sources */,
 				837F356D2EC8D9CF005C402F /* Expense+CoreDataClass.swift in Sources */,
 				836D2C932EC9225100D50995 /* ExpenseModelTests.swift in Sources */,
 				836D2C732EC919A000D50995 /* ExpenseListView.swift in Sources */,
@@ -412,7 +426,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				83D2CD892EC9A8A00020EDCF /* ViewLocationView.swift in Sources */,
 				837F35722EC8D9E2005C402F /* Expense+CoreDataProperties.swift in Sources */,
+				83D2CD8D2EC9A8C70020EDCF /* LocationManager.swift in Sources */,
 				837F35762EC8DD35005C402F /* ImagePicker.swift in Sources */,
 				836D2C682EC916AE00D50995 /* ExpenseRow.swift in Sources */,
 				836D2C7C2EC91B5400D50995 /* AnalyticsView.swift in Sources */,

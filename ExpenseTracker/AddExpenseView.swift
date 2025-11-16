@@ -15,10 +15,12 @@ struct AddExpenseView: View {
     @State private var receiptData: Data? = nil
 
     @State private var isShowingImagePicker: Bool = false
-    @State private var capturedCoordinate: CLLocationCoordinate2D?
+    @State private var capturedLatitude: Double?
+    @State private var capturedLongitude: Double?
     @State private var locationMessage: String = "Location not captured"
+    @State private var isCapturingLocation: Bool = false
 
-    @StateObject private var locationManager = AddExpenseLocationManager()
+    @StateObject private var locationManager = LocationManager()
 
     private let categories = ["Food", "Travel", "Bills", "Shopping", "Other", "Other"]
     private let currencies = ["LKR", "USD", "EUR"]
@@ -27,54 +29,6 @@ struct AddExpenseView: View {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
         Double(amountText.replacingOccurrences(of: ",", with: ".")) != nil
     }
-
-// MARK: - Location Support
-
-final class AddExpenseLocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
-    @Published var coordinate: CLLocationCoordinate2D?
-    @Published var errorMessage: String?
-
-    private let manager = CLLocationManager()
-
-    override init() {
-        super.init()
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-    }
-
-    func requestLocation() {
-        switch manager.authorizationStatus {
-        case .notDetermined:
-            manager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
-        case .denied, .restricted:
-            errorMessage = "Location access denied. Enable it in Settings."
-        @unknown default:
-            break
-        }
-    }
-
-    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-        switch status {
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
-        case .denied, .restricted:
-            errorMessage = "Location access denied. Enable it in Settings."
-        default:
-            break
-        }
-    }
-
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let location = locations.last else { return }
-        coordinate = location.coordinate
-    }
-
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        errorMessage = "Unable to fetch location: \(error.localizedDescription)"
-    }
-}
 
     var body: some View {
         NavigationView {
@@ -130,21 +84,26 @@ final class AddExpenseLocationManager: NSObject, ObservableObject, CLLocationMan
 
                 Section(header: Text("Location")) {
                     VStack(alignment: .leading, spacing: 8) {
-                        if let coordinate = capturedCoordinate {
-                            Text("Lat: \(coordinate.latitude, specifier: "%.4f"), Lon: \(coordinate.longitude, specifier: "%.4f")")
-                                .font(.footnote)
-                                .foregroundColor(.secondary)
-                        } else {
-                            Text(locationMessage)
-                                .font(.footnote)
+                        Text(locationMessage)
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+
+                        if let latitude = capturedLatitude,
+                           let longitude = capturedLongitude {
+                            Text("Lat: \(latitude, specifier: "%.4f"), Lon: \(longitude, specifier: "%.4f")")
+                                .font(.caption2)
                                 .foregroundColor(.secondary)
                         }
 
-                        Button {
-                            locationManager.requestLocation()
-                        } label: {
-                            Label("Capture Current Location", systemImage: "location.circle")
+                        Button(action: captureLocation) {
+                            HStack {
+                                if isCapturingLocation {
+                                    ProgressView()
+                                }
+                                Label("Capture Location", systemImage: "location.circle")
+                            }
                         }
+                        .disabled(isCapturingLocation)
                     }
                 }
             }
@@ -167,16 +126,6 @@ final class AddExpenseLocationManager: NSObject, ObservableObject, CLLocationMan
             .sheet(isPresented: $isShowingImagePicker) {
                 ImagePicker(imageData: $receiptData, isPresented: $isShowingImagePicker)
             }
-            .onReceive(locationManager.$coordinate) { coordinate in
-                guard let coordinate = coordinate else { return }
-                capturedCoordinate = coordinate
-                locationMessage = "Location captured"
-            }
-            .onReceive(locationManager.$errorMessage) { message in
-                guard let message = message else { return }
-                capturedCoordinate = nil
-                locationMessage = message
-            }
         }
     }
 
@@ -193,9 +142,10 @@ final class AddExpenseLocationManager: NSObject, ObservableObject, CLLocationMan
         expense.date = date
         expense.receiptData = receiptData
         expense.currency = selectedCurrency
-        if let coordinate = capturedCoordinate {
-            expense.latitude = coordinate.latitude
-            expense.longitude = coordinate.longitude
+        if let latitude = capturedLatitude,
+           let longitude = capturedLongitude {
+            expense.latitude = latitude
+            expense.longitude = longitude
         }
 
         do {
@@ -204,5 +154,39 @@ final class AddExpenseLocationManager: NSObject, ObservableObject, CLLocationMan
         } catch {
             print("Failed to save expense: \(error)")
         }
+    }
+
+    private func captureLocation() {
+        isCapturingLocation = true
+        locationMessage = "Capturing current location..."
+
+        locationManager.onLocationFix = { coordinate in
+            DispatchQueue.main.async {
+                self.isCapturingLocation = false
+                self.capturedLatitude = coordinate.latitude
+                self.capturedLongitude = coordinate.longitude
+                self.locationMessage = "Location captured"
+            }
+        }
+
+        locationManager.onAuthorizationDenied = {
+            DispatchQueue.main.async {
+                self.isCapturingLocation = false
+                self.capturedLatitude = nil
+                self.capturedLongitude = nil
+                self.locationMessage = "Location access denied. Enable it in Settings."
+            }
+        }
+
+        locationManager.onError = { error in
+            DispatchQueue.main.async {
+                self.isCapturingLocation = false
+                self.capturedLatitude = nil
+                self.capturedLongitude = nil
+                self.locationMessage = "Unable to fetch location: \(error.localizedDescription)"
+            }
+        }
+
+        locationManager.requestLocation()
     }
 }
