@@ -11,8 +11,8 @@ struct AnalyticsView: View {
     )
     private var expenses: FetchedResults<Expense>
 
-    @State private var isPresentingShareSheet = false
-    @State private var exportURL: URL?
+    @State private var shareItem: ShareItem?
+    @State private var exportAlert: ExportAlert?
 
     private var currentMonthExpenses: [Expense] {
         let calendar = Calendar.current
@@ -123,14 +123,18 @@ struct AnalyticsView: View {
                     } label: {
                         Image(systemName: "square.and.arrow.up")
                     }
+                    .accessibilityIdentifier("exportButton")
                 }
             }
-            .sheet(isPresented: $isPresentingShareSheet, onDismiss: {
-                exportURL = nil
-            }) {
-                if let url = exportURL {
-                    ShareSheet(url: url)
-                }
+            .sheet(item: $shareItem) { item in
+                ShareSheet(url: item.url)
+            }
+            .alert(item: $exportAlert) { alert in
+                Alert(
+                    title: Text("Export Failed"),
+                    message: Text(alert.message),
+                    dismissButton: .default(Text("OK"))
+                )
             }
         }
     }
@@ -138,8 +142,23 @@ struct AnalyticsView: View {
     private func exportAnalytics() {
         let expensesArray = Array(currentMonthExpenses)
         if let url = ExportService.shared.exportExpensesToPDF(expenses: expensesArray) {
-            self.exportURL = url
-            self.isPresentingShareSheet = true
+            shareItem = ShareItem(url: url)
+        } else {
+            exportAlert = ExportAlert(
+                message: "We couldn't generate the PDF. Please try again after adding at least one expense and ensure you have storage space available."
+            )
         }
     }
+}
+
+// MARK: - Helpers
+
+private struct ShareItem: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+private struct ExportAlert: Identifiable {
+    let id = UUID()
+    let message: String
 }

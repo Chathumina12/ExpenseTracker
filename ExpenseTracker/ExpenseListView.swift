@@ -12,6 +12,8 @@ struct ExpenseListView: View {
 
     @State private var selectedFilter: String = "All"
     @State private var isShowingAddSheet: Bool = false
+    @State private var isShowingAnalytics: Bool = false
+    @State private var isShowingSettings: Bool = false
 
     private let filters = ["All", "This Month", "Last Month", "This Year"]
 
@@ -59,6 +61,23 @@ struct ExpenseListView: View {
     var body: some View {
         NavigationView {
             VStack {
+                NavigationLink(
+                    destination: AnalyticsView()
+                        .environment(\.managedObjectContext, viewContext),
+                    isActive: $isShowingAnalytics
+                ) {
+                    EmptyView()
+                }
+                .hidden()
+
+                NavigationLink(
+                    destination: SettingsView(),
+                    isActive: $isShowingSettings
+                ) {
+                    EmptyView()
+                }
+                .hidden()
+
                 // Filter Picker
                 Picker("Filter", selection: $selectedFilter) {
                     ForEach(filters, id: \.self) { filter in
@@ -97,18 +116,40 @@ struct ExpenseListView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     NavigationLink(
-                        destination: MapViewScreen() // To be implemented later
+                        destination: MapViewScreen()
                     ) {
                         Image(systemName: "map.circle")
                     }
                     .accessibilityIdentifier("mapButton")
                 }
 
+                // Add Expense button
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         isShowingAddSheet = true
                     } label: {
                         Image(systemName: "plus")
+                    }
+                    .accessibilityIdentifier("addButton")
+                }
+
+                // Menu for Analytics & Settings
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu {
+                        Button {
+                            isShowingAnalytics = true
+                        } label: {
+                            Label("Analytics", systemImage: "chart.bar")
+                        }
+
+                        Button {
+                            isShowingSettings = true
+                        } label: {
+                            Label("Settings", systemImage: "gearshape")
+                        }
+                        .accessibilityIdentifier("settingsButton")
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
                     }
                 }
             }

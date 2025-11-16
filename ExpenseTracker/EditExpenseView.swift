@@ -182,6 +182,7 @@ struct EditExpenseView: View {
                     Button("Update") {
                         updateExpense()
                     }
+                    .accessibilityIdentifier("updateButton")
                     .disabled(!isFormValid)
                 }
             }

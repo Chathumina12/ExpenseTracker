@@ -34,6 +34,22 @@
 		836D2C862EC91E1000D50995 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836D2C852EC91E1000D50995 /* NotificationManager.swift */; };
 		836D2C872EC91E1000D50995 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836D2C852EC91E1000D50995 /* NotificationManager.swift */; };
 		836D2C882EC91E1000D50995 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836D2C852EC91E1000D50995 /* NotificationManager.swift */; };
+		836D2C8A2EC920BD00D50995 /* ExpenseTrackerTests in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C892EC920BD00D50995 /* ExpenseTrackerTests */; };
+		836D2C8B2EC920BD00D50995 /* ExpenseTrackerTests in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C892EC920BD00D50995 /* ExpenseTrackerTests */; };
+		836D2C8C2EC920BD00D50995 /* ExpenseTrackerTests in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C892EC920BD00D50995 /* ExpenseTrackerTests */; };
+		836D2C8E2EC920C600D50995 /* ExpenseTrackerUITests in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C8D2EC920C600D50995 /* ExpenseTrackerUITests */; };
+		836D2C8F2EC920C600D50995 /* ExpenseTrackerUITests in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C8D2EC920C600D50995 /* ExpenseTrackerUITests */; };
+		836D2C902EC920C600D50995 /* ExpenseTrackerUITests in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C8D2EC920C600D50995 /* ExpenseTrackerUITests */; };
+		836D2C932EC9225100D50995 /* ExpenseModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836D2C912EC9225100D50995 /* ExpenseModelTests.swift */; };
+		836D2C972EC9227D00D50995 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C952EC9227D00D50995 /* README.md */; };
+		836D2C982EC9227D00D50995 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C952EC9227D00D50995 /* README.md */; };
+		836D2C992EC9227D00D50995 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C952EC9227D00D50995 /* README.md */; };
+		836D2C9A2EC9227D00D50995 /* MAP_TESTING.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C962EC9227D00D50995 /* MAP_TESTING.md */; };
+		836D2C9B2EC9227D00D50995 /* MAP_TESTING.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C962EC9227D00D50995 /* MAP_TESTING.md */; };
+		836D2C9C2EC9227D00D50995 /* MAP_TESTING.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C962EC9227D00D50995 /* MAP_TESTING.md */; };
+		836D2C9E2EC9228B00D50995 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C9D2EC9228B00D50995 /* CHANGELOG.md */; };
+		836D2C9F2EC9228B00D50995 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C9D2EC9228B00D50995 /* CHANGELOG.md */; };
+		836D2CA02EC9228B00D50995 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = 836D2C9D2EC9228B00D50995 /* CHANGELOG.md */; };
 		837F35382EC8D58C005C402F /* ExpenseTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837F35372EC8D58C005C402F /* ExpenseTrackerApp.swift */; };
 		837F353A2EC8D58C005C402F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837F35392EC8D58C005C402F /* ContentView.swift */; };
 		837F353C2EC8D58D005C402F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 837F353B2EC8D58D005C402F /* Assets.xcassets */; };
@@ -80,6 +96,12 @@
 		836D2C7D2EC91C1D00D50995 /* ExportService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
 		836D2C812EC91D7F00D50995 /* SettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		836D2C852EC91E1000D50995 /* NotificationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		836D2C892EC920BD00D50995 /* ExpenseTrackerTests */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ExpenseTrackerTests; sourceTree = "<group>"; };
+		836D2C8D2EC920C600D50995 /* ExpenseTrackerUITests */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ExpenseTrackerUITests; sourceTree = "<group>"; };
+		836D2C912EC9225100D50995 /* ExpenseModelTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExpenseModelTests.swift; sourceTree = "<group>"; };
+		836D2C952EC9227D00D50995 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		836D2C962EC9227D00D50995 /* MAP_TESTING.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = MAP_TESTING.md; sourceTree = "<group>"; };
+		836D2C9D2EC9228B00D50995 /* CHANGELOG.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		837F35342EC8D58C005C402F /* ExpenseTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpenseTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		837F35372EC8D58C005C402F /* ExpenseTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseTrackerApp.swift; sourceTree = "<group>"; };
 		837F35392EC8D58C005C402F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -127,6 +149,11 @@
 		837F352B2EC8D58C005C402F = {
 			isa = PBXGroup;
 			children = (
+				836D2C9D2EC9228B00D50995 /* CHANGELOG.md */,
+				836D2C962EC9227D00D50995 /* MAP_TESTING.md */,
+				836D2C952EC9227D00D50995 /* README.md */,
+				836D2C8D2EC920C600D50995 /* ExpenseTrackerUITests */,
+				836D2C892EC920BD00D50995 /* ExpenseTrackerTests */,
 				837F35362EC8D58C005C402F /* ExpenseTracker */,
 				837F354D2EC8D58D005C402F /* ExpenseTrackerTests */,
 				837F35582EC8D58D005C402F /* ExpenseTrackerUITests */,
@@ -181,6 +208,7 @@
 		837F354D2EC8D58D005C402F /* ExpenseTrackerTests */ = {
 			isa = PBXGroup;
 			children = (
+				836D2C912EC9225100D50995 /* ExpenseModelTests.swift */,
 				837F354E2EC8D58D005C402F /* ExpenseTrackerTests.swift */,
 				837F35502EC8D58D005C402F /* Info.plist */,
 			);
@@ -299,7 +327,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				836D2C8A2EC920BD00D50995 /* ExpenseTrackerTests in Resources */,
 				837F353F2EC8D58D005C402F /* Preview Assets.xcassets in Resources */,
+				836D2C972EC9227D00D50995 /* README.md in Resources */,
+				836D2C8E2EC920C600D50995 /* ExpenseTrackerUITests in Resources */,
+				836D2C9A2EC9227D00D50995 /* MAP_TESTING.md in Resources */,
+				836D2C9E2EC9228B00D50995 /* CHANGELOG.md in Resources */,
 				837F353C2EC8D58D005C402F /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -308,6 +341,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				836D2C9B2EC9227D00D50995 /* MAP_TESTING.md in Resources */,
+				836D2C9F2EC9228B00D50995 /* CHANGELOG.md in Resources */,
+				836D2C982EC9227D00D50995 /* README.md in Resources */,
+				836D2C8F2EC920C600D50995 /* ExpenseTrackerUITests in Resources */,
+				836D2C8B2EC920BD00D50995 /* ExpenseTrackerTests in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -315,6 +353,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				836D2C9C2EC9227D00D50995 /* MAP_TESTING.md in Resources */,
+				836D2CA02EC9228B00D50995 /* CHANGELOG.md in Resources */,
+				836D2C992EC9227D00D50995 /* README.md in Resources */,
+				836D2C902EC920C600D50995 /* ExpenseTrackerUITests in Resources */,
+				836D2C8C2EC920BD00D50995 /* ExpenseTrackerTests in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -360,6 +403,7 @@
 				836D2C7F2EC91C1D00D50995 /* ExportService.swift in Sources */,
 				836D2C832EC91D7F00D50995 /* SettingsView.swift in Sources */,
 				837F356D2EC8D9CF005C402F /* Expense+CoreDataClass.swift in Sources */,
+				836D2C932EC9225100D50995 /* ExpenseModelTests.swift in Sources */,
 				836D2C732EC919A000D50995 /* ExpenseListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
